@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProQuiz - Advanced Interactive Assessment</title>
+    <meta name="description" content="A premium, interactive multiple choice quiz application.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="logo-icon">Q</div>
+                <h1>ProQuiz</h1>
+            </div>
+            <p class="subtitle">Test your knowledge with our comprehensive assessment</p>
+            
+            <div class="settings-panel">
+                <label class="toggle-setting">
+                    <span>Shuffle Questions</span>
+                    <input type="checkbox" id="setting-shuffle" checked>
+                    <div class="toggle-slider"></div>
+                </label>
+            </div>
+
+            <button id="btn-start" class="primary-btn">Start Assessment</button>
+            <button id="btn-resume" class="secondary-btn hidden">Resume Previous Session</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <span id="progress-text">Question 1/10</span>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="btn-prev" class="nav-btn" disabled>Previous</button>
+                <button id="btn-next" class="nav-btn primary-btn">Next</button>
+                <button id="btn-submit" class="nav-btn success-btn hidden">Submit Quiz</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <h2>Assessment Complete</h2>
+            <div class="score-card">
+                <div class="score-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="score-circle-path" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <text id="score-percentage" x="18" y="20.35" class="percentage">0%</text>
+                    </svg>
+                </div>
+                <div class="score-details">
+                    <p>You scored</p>
+                    <h3 id="score-text">0 out of 0</h3>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="btn-review" class="secondary-btn">Review Answers</button>
+                <button id="btn-restart" class="primary-btn">Restart Quiz</button>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="review-header">
+                <h2>Review Answers</h2>
+                <button id="btn-close-review" class="icon-btn">&times;</button>
+            </div>
+            <div id="review-container" class="review-list">
+                <!-- Review items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Data and Logic -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
