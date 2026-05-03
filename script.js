@@ -17,6 +17,7 @@ const UI = {
     btnStart: document.getElementById('btn-start'),
     btnResume: document.getElementById('btn-resume'),
     settingShuffle: document.getElementById('setting-shuffle'),
+    settingRange: document.getElementById('setting-range'),
     
     // Quiz Screen
     progressText: document.getElementById('progress-text'),
@@ -84,8 +85,20 @@ function shuffleArray(array) {
 function startNewQuiz() {
     isShuffleEnabled = UI.settingShuffle.checked;
     
+    // Filter by range
+    let filteredQuestions = rawQuestions;
+    if (UI.settingRange) {
+        const selectedRange = UI.settingRange.value;
+        if (selectedRange !== "All") {
+            const [startStr, endStr] = selectedRange.split('-');
+            const startIdx = parseInt(startStr, 10) - 1; // 0-based
+            const endIdx = parseInt(endStr, 10); // non-inclusive upper bound
+            filteredQuestions = rawQuestions.slice(startIdx, endIdx);
+        }
+    }
+    
     // Prepare Data
-    quizData = isShuffleEnabled ? shuffleArray(rawQuestions) : [...rawQuestions];
+    quizData = isShuffleEnabled ? shuffleArray(filteredQuestions) : [...filteredQuestions];
     userAnswers = new Array(quizData.length).fill(null);
     currentQuestionIndex = 0;
     
@@ -244,12 +257,18 @@ function resetQuizToStart() {
 function showReviewScreen() {
     UI.reviewContainer.innerHTML = '';
     
+    let wrongCount = 0;
+    
     quizData.forEach((q, qIndex) => {
         const userAnswerIndex = userAnswers[qIndex];
         const isCorrect = userAnswerIndex === q.answerIndex;
         
+        if (isCorrect) return; // Only show wrong or missed questions
+        
+        wrongCount++;
+        
         const reviewEl = document.createElement('div');
-        reviewEl.className = `review-item ${isCorrect ? 'correct-card' : 'wrong-card'}`;
+        reviewEl.className = 'review-item wrong-card';
         
         let optionsHTML = '';
         q.options.forEach((optText, optIndex) => {
@@ -280,6 +299,10 @@ function showReviewScreen() {
         
         UI.reviewContainer.appendChild(reviewEl);
     });
+    
+    if (wrongCount === 0) {
+        UI.reviewContainer.innerHTML = `<div style="text-align: center; padding: 40px; color: var(--success); font-weight: 600; font-size: 1.2rem;">Perfect! You answered all questions correctly.</div>`;
+    }
     
     screens.results.classList.remove('active');
     screens.review.classList.add('active');

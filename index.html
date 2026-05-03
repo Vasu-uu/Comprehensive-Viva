@@ -24,6 +24,18 @@
                     <input type="checkbox" id="setting-shuffle" checked>
                     <div class="toggle-slider"></div>
                 </label>
+                <label class="select-setting" style="margin-top: 15px; display: flex; flex-direction: column; gap: 8px;">
+                    <span style="font-weight: 500;">Select Question Range</span>
+                    <select id="setting-range" style="padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); font-family: inherit; font-size: 1rem; cursor: pointer;">
+                        <option value="All">All Questions</option>
+                        <option value="1-100">Questions 1-100</option>
+                        <option value="101-200">Questions 101-200</option>
+                        <option value="201-300">Questions 201-300</option>
+                        <option value="301-400">Questions 301-400</option>
+                        <option value="401-500">Questions 401-500</option>
+                        <option value="501-521">Questions 501-521</option>
+                    </select>
+                </label>
             </div>
 
             <button id="btn-start" class="primary-btn">Start Assessment</button>
